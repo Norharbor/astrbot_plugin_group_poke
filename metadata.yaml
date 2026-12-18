@@ -2,6 +2,6 @@ name: astrbot_plugin_group_poke
 display_name: 群聊戳一戳
 desc: 群聊里指定戳群友：支持 @、QQ 号、群名片、引用回复与「戳我」；也能私聊机器人指定「在哪个群戳谁」。可连戳、带冷却限流与黑白名单，并提供 LLM 工具让大模型自然调用
 version: v1.0.3
-author: Norharbor
+author: 言叶
 repo: https://github.com/Norharbor/astrbot_plugin_group_poke
 astrbot_version: ">=4.5.0"
