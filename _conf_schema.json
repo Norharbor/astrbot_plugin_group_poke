@@ -1,0 +1,170 @@
+{
+  "enable_command": {
+    "description": "启用 /戳 指令",
+    "type": "bool",
+    "default": true,
+    "hint": "关闭后只能用 LLM 工具触发（如果也关了 LLM 工具，插件就不干活了）"
+  },
+  "enable_llm_tool": {
+    "description": "启用 LLM 工具 poke_group_member",
+    "type": "bool",
+    "default": true,
+    "hint": "开启后群里直接说「戳一下张三」，大模型可以调用本插件去戳人；需要所用模型支持函数调用"
+  },
+  "allow_private": {
+    "description": "允许私聊里直接戳正在聊天的人",
+    "type": "bool",
+    "default": false,
+    "hint": "只在 private_requires_group 关掉时生效；开着 private_requires_group 的话，私聊要用「/戳 群号 目标」"
+  },
+  "private_requires_group": {
+    "description": "私聊里必须指定群",
+    "type": "bool",
+    "default": true,
+    "hint": "开启后私聊发「/戳 群号 目标QQ」或「/戳 群名 群名片 3」；关掉则私聊只能戳正在聊天的人（还要打开 allow_private）"
+  },
+  "private_whitelist": {
+    "description": "允许私聊使用戳一戳的 QQ 号",
+    "type": "list",
+    "default": [],
+    "hint": "留空 = 谁私聊都能用（建议填自己的 QQ，免得陌生人让你去戳别人）；填了以后只有这些人能私聊用"
+  },
+  "admin_only": {
+    "description": "仅管理员可用",
+    "type": "bool",
+    "default": false,
+    "hint": "打开后只有群主/管理员（或 AstrBot 管理员）能触发戳一戳"
+  },
+  "allow_self_poke": {
+    "description": "允许戳自己",
+    "type": "bool",
+    "default": false,
+    "hint": "关闭时 /戳 我 会被拦下；QQ 客户端本身一般也不支持戳自己"
+  },
+  "allow_poke_bot": {
+    "description": "允许戳机器人自己",
+    "type": "bool",
+    "default": false,
+    "hint": "关闭时目标如果是机器人自己的 QQ 号会被拦下，防止刷屏"
+  },
+  "max_times": {
+    "description": "单次连戳上限（下）",
+    "type": "int",
+    "default": 10,
+    "hint": "指令里写的次数超过这个值会被截断并提示，范围 1-50；越大越容易被 QQ 风控，建议 5-10"
+  },
+  "default_times": {
+    "description": "不写次数时默认戳几下",
+    "type": "int",
+    "default": 1,
+    "hint": "例如设成 3，则 /戳 @某人 不带数字时会连戳 3 下，范围 1-10"
+  },
+  "poke_interval": {
+    "description": "连戳间隔（秒）",
+    "type": "float",
+    "default": 1.5,
+    "hint": "两下之间的等待时间。QQ 对戳一戳有频率限制，太快会提示「操作太频繁」，建议 1.5-3 秒"
+  },
+  "poke_jitter": {
+    "description": "间隔随机抖动比例",
+    "type": "float",
+    "default": 0.25,
+    "hint": "实际间隔 = 间隔 × (1 ± 抖动)，0 表示固定间隔。留点抖动更像真人，不容易被判定刷屏"
+  },
+  "retry_times": {
+    "description": "失败重试次数",
+    "type": "int",
+    "default": 1,
+    "hint": "戳失败（比如被限流）后再试几次，0 表示不重试，最多 3 次"
+  },
+  "retry_delay": {
+    "description": "重试前等待（秒）",
+    "type": "float",
+    "default": 2.0,
+    "hint": "被限流后等一会儿再试，比立刻重试更容易成功"
+  },
+  "cooldown_seconds": {
+    "description": "同一人触发冷却（秒）",
+    "type": "int",
+    "default": 3,
+    "hint": "同一个人两次成功戳人之间的最小间隔，0 表示不限制"
+  },
+  "target_cooldown_seconds": {
+    "description": "同一目标冷却（秒）",
+    "type": "int",
+    "default": 0,
+    "hint": "防止逮着一个人猛戳；0 表示不限制"
+  },
+  "group_rate_limit": {
+    "description": "每群每分钟成功次数上限",
+    "type": "int",
+    "default": 10,
+    "hint": "0 表示不限制。调太低会经常触发冷却，调太高容易被 QQ 风控"
+  },
+  "group_whitelist": {
+    "description": "群白名单（群号）",
+    "type": "list",
+    "default": [],
+    "hint": "留空表示所有群都生效；填写后只有列表里的群能用"
+  },
+  "group_blacklist": {
+    "description": "群黑名单（群号）",
+    "type": "list",
+    "default": [],
+    "hint": "列表里的群静默忽略戳一戳指令"
+  },
+  "user_whitelist": {
+    "description": "用户白名单（QQ 号）",
+    "type": "list",
+    "default": [],
+    "hint": "留空表示所有人可用；填写后只有列表里的 QQ 号能触发"
+  },
+  "user_blacklist": {
+    "description": "用户黑名单（QQ 号）",
+    "type": "list",
+    "default": [],
+    "hint": "列表里的 QQ 号触发时静默忽略"
+  },
+  "silent_mode": {
+    "description": "静默模式",
+    "type": "bool",
+    "default": false,
+    "hint": "开启后戳成功不回复文字，只有出错时才提示；适合只想看到戳一戳动画的场景"
+  },
+  "fallback_to_at": {
+    "description": "接口不支持时降级为 @ 提醒",
+    "type": "bool",
+    "default": true,
+    "hint": "协议端不支持 send_poke / group_poke 时，改为发送一条 @ 对方的消息，保证还有提醒效果"
+  },
+  "empty_target_action": {
+    "description": "只发 /戳 不带目标时",
+    "type": "string",
+    "options": [
+      "usage",
+      "self"
+    ],
+    "labels": [
+      "回复用法说明",
+      "戳发送者自己"
+    ],
+    "default": "usage",
+    "hint": "选「戳发送者自己」时需要同时打开 allow_self_poke，否则还是会被拦下"
+  },
+  "member_cache_ttl": {
+    "description": "群成员列表缓存时间（秒）",
+    "type": "int",
+    "default": 300,
+    "hint": "按昵称/群名片找人的缓存时长；昵称刚改过可以调小，或等缓存过期"
+  },
+  "success_templates": {
+    "description": "成功提示文案（随机选一条）",
+    "type": "list",
+    "default": [
+      "{sender} 戳了戳 {target}",
+      "{sender} 轻轻地戳了戳 {target}",
+      "{target} 被 {sender} 戳了一下"
+    ],
+    "hint": "支持占位符 {sender} 发送者、{target} 目标、{times} 次数；留空则用默认文案"
+  }
+}
