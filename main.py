@@ -163,10 +163,10 @@ def _safe_llm_tool(name: str):
 
 @register(
     PLUGIN_NAME,
-    "CecilyGao",
+    "Norharbor",
     "群聊指定戳一戳：/戳 @群友、QQ 号、群名片或引用回复，支持连戳次数、冷却限流与 LLM 工具调用",
     PLUGIN_VERSION,
-    "",
+    "https://github.com/Norharbor/astrbot_plugin_group_poke",
 )
 class GroupPokePlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig):
